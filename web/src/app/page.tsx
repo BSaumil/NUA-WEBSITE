@@ -1,134 +1,169 @@
-import { ArrowDown, FlaskConical } from "lucide-react";
-import { BrandMark } from "@/components/BrandMark";
-import { SandboxExperience } from "@/components/sandbox/SandboxExperience";
+import Link from "next/link";
+import { ArrowRight, Boxes, Gauge, Mic } from "lucide-react";
 import { PricingCalculator } from "@/components/pricing/PricingCalculator";
-import { BRAND } from "@/data/brand";
+import { BRAND, MODULES } from "@/data/brand";
+import { VERTICALS, VERTICAL_ORDER } from "@/data/verticals";
+
+/**
+ * Home: the pitch and the pricing.
+ *
+ * The interactive sandboxes live on /features. Keeping them off this route
+ * means the one decision a visitor makes here — which plan fits — is not
+ * buried under three panels of someone else's venue, and the page stays
+ * almost entirely static.
+ */
+const TEASERS = [
+  {
+    icon: Gauge,
+    title: "Switch the venue, switch the agent",
+    body: "Hospitality, retail or services, and three levels of autonomy. Every panel answers to both.",
+  },
+  {
+    icon: Mic,
+    title: "Run the register by voice",
+    body: '"Apply 10% discount to Table 7." Subtotal, GST and total move with you, and the audit trail records who did what.',
+  },
+  {
+    icon: Boxes,
+    title: "Clear the agent queue",
+    body: "Live prep timers, low-stock reorders and lapsed-VIP segments, each with what the agent saw and what approving does.",
+  },
+] as const;
 
 export default function Home() {
   return (
-    <>
-      {/*
-        First focusable element in the document, so a keyboard user's very
-        first Tab offers the way past the header rather than through it.
-      */}
-      <a
-        href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[60] focus:rounded-full focus:bg-nua-burgundy focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
-      >
-        Skip to content
-      </a>
+    <main id="main" tabIndex={-1}>
+      {/* Hero */}
+      <div className="relative overflow-hidden border-b border-nua-border bg-nua-bgAlt">
+        <div className="nua-hero-wash absolute inset-0" aria-hidden="true" />
+        <div className="nua-rule-grid absolute inset-0" aria-hidden="true" />
+        <div className="relative mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
+          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-nua-burgundy">
+            {BRAND.tagline}
+          </p>
+          <h1 className="mt-3 max-w-3xl font-display text-4xl font-extrabold leading-[1.05] tracking-tight text-nua-ink sm:text-5xl lg:text-6xl">
+            Stop reading about the POS.
+            <span className="block text-nua-burgundy">Go and use it.</span>
+          </h1>
+          <p className="mt-5 max-w-2xl text-[15px] leading-relaxed text-nua-ink2 sm:text-base">
+            One operating system for the floor, the kitchen, the stockroom and the roster — across
+            hospitality, retail and services. The features page is a working sandbox, not a
+            screenshot tour: set the venue, set the agent&apos;s latitude, and run it yourself.
+          </p>
 
-      <header className="sticky top-0 z-40 border-b border-nua-border bg-nua-bg/85 backdrop-blur">
-        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
-          <div className="flex items-center gap-2.5">
-            <BrandMark size={26} />
-            <span className="font-display text-base font-bold uppercase tracking-tight text-nua-ink">
-              {BRAND.name}
-            </span>
-            <span className="hidden rounded-full border border-nua-border px-2 py-0.5 font-mono text-[9px] uppercase tracking-wider text-nua-muted sm:inline-block">
-              Live sandbox
-            </span>
+          <div className="mt-7 flex flex-wrap items-center gap-3">
+            <Link
+              href="/features"
+              className="inline-flex items-center gap-2 rounded-full bg-nua-burgundy px-5 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90"
+            >
+              Try the live sandbox
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+            <a
+              href="#pricing"
+              className="inline-flex items-center gap-2 rounded-full border border-nua-borderStrong px-5 py-2.5 text-sm font-semibold text-nua-ink transition-colors hover:border-nua-burgundy/50"
+            >
+              Price it for my group
+            </a>
           </div>
-          <nav aria-label="Sections" className="flex items-center gap-1">
-            {[
-              ["Context", "#context"],
-              ["Register", "#register"],
-              ["Queue", "#queue"],
-              ["Pricing", "#pricing"],
-            ].map(([label, href]) => (
-              <a
-                key={href}
-                href={href}
-                className="rounded-md px-2 py-1.5 text-[13px] text-nua-ink2 transition-colors hover:text-nua-ink"
-              >
-                {label}
-              </a>
-            ))}
-          </nav>
         </div>
-      </header>
+      </div>
 
-      <main id="main" tabIndex={-1}>
-        {/* Hero */}
-        <div className="relative overflow-hidden border-b border-nua-border bg-nua-bgAlt">
-          <div className="nua-hero-wash absolute inset-0" aria-hidden="true" />
-          <div className="nua-rule-grid absolute inset-0" aria-hidden="true" />
-          <div className="relative mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
-            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-nua-burgundy">
-              {BRAND.tagline}
-            </p>
-            <h1 className="mt-3 max-w-3xl font-display text-4xl font-extrabold leading-[1.05] tracking-tight text-nua-ink sm:text-5xl lg:text-6xl">
-              Stop reading about the POS.
-              <span className="block text-nua-burgundy">Go and use it.</span>
-            </h1>
-            <p className="mt-5 max-w-2xl text-[15px] leading-relaxed text-nua-ink2 sm:text-base">
-              This page is a working sandbox, not a screenshot tour. Pick a venue type and decide
-              how much latitude {BRAND.name} Agent gets, then run the register by voice, clear the
-              kitchen queue, and price it for however many venues you actually have.
-            </p>
-
-            <div className="mt-7 flex flex-wrap items-center gap-3">
-              <a
-                href="#register"
-                className="inline-flex items-center gap-2 rounded-full bg-nua-burgundy px-5 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90"
-              >
-                Open the register
-                <ArrowDown className="h-4 w-4" aria-hidden="true" />
-              </a>
-              <a
-                href="#pricing"
-                className="inline-flex items-center gap-2 rounded-full border border-nua-borderStrong px-5 py-2.5 text-sm font-semibold text-nua-ink transition-colors hover:border-nua-burgundy/50"
-              >
-                Price it for my group
-              </a>
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        {/* What is on the features page, so the link above is a promise, not a guess. */}
+        <section className="py-10 sm:py-14">
+          <div className="mb-5 max-w-2xl">
+            <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-nua-burgundy">
+              What you can try
             </div>
-
-            <p className="mt-6 flex items-start gap-2 text-[12px] leading-relaxed text-nua-muted">
-              <FlaskConical className="mt-0.5 h-3.5 w-3.5 flex-shrink-0" aria-hidden="true" />
-              <span>
-                Everything here runs on a simulated venue in your browser. No account, no real
-                orders, and nothing you type leaves the page.
-              </span>
-            </p>
+            <h2 className="mt-1.5 font-display text-2xl font-bold tracking-tight text-nua-ink sm:text-3xl">
+              Three working surfaces, not three screenshots.
+            </h2>
           </div>
-        </div>
 
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <SandboxExperience />
+          <div className="grid gap-3 sm:grid-cols-3">
+            {TEASERS.map((t) => (
+              <div key={t.title} className="rounded-2xl border border-nua-border bg-nua-surface p-4">
+                <span className="nua-tint-purple inline-flex h-7 w-7 items-center justify-center rounded-lg">
+                  <t.icon className="h-3.5 w-3.5 text-nua-ink" aria-hidden="true" />
+                </span>
+                <h3 className="mt-2.5 font-display text-[15px] font-bold text-nua-ink">{t.title}</h3>
+                <p className="mt-1 text-[13px] leading-relaxed text-nua-ink2">{t.body}</p>
+              </div>
+            ))}
+          </div>
 
-          <section id="pricing" className="scroll-mt-20 border-t border-nua-border py-10 sm:py-14">
-            <div className="mb-5 max-w-2xl">
+          <Link
+            href="/features"
+            className="mt-4 inline-flex items-center gap-1.5 text-[13px] font-semibold text-nua-burgundy hover:underline"
+          >
+            Open the sandbox
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </Link>
+        </section>
+
+        {/* The static claim that the sandbox then demonstrates. */}
+        <section className="border-t border-nua-border py-10 sm:py-14">
+          <div className="grid gap-6 lg:grid-cols-5">
+            <div className="lg:col-span-2">
               <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-nua-burgundy">
-                04 / Pricing
+                Built for
               </div>
               <h2 className="mt-1.5 font-display text-2xl font-bold tracking-tight text-nua-ink sm:text-3xl">
-                Price it for the group you actually run.
+                Three trades, one dataset.
               </h2>
-              <p className="mt-2 text-[14px] leading-relaxed text-nua-ink2">
-                Move the venue count and the right plan highlights itself. Where a plan cannot cover
-                that many locations it says so, rather than quietly showing a cheaper number you
-                could not buy.
-              </p>
+              <ul className="mt-4 space-y-3">
+                {VERTICAL_ORDER.map((id) => {
+                  const v = VERTICALS[id];
+                  return (
+                    <li key={id} className="rounded-xl border border-nua-border bg-nua-surface p-3.5">
+                      <h3 className="font-display text-[15px] font-bold text-nua-ink">{v.name}</h3>
+                      <p className="mt-0.5 text-[13px] leading-relaxed text-nua-ink2">{v.blurb}</p>
+                    </li>
+                  );
+                })}
+              </ul>
             </div>
-            <PricingCalculator />
-          </section>
-        </div>
-      </main>
 
-      {/* The one dark band on the page. Production uses this sparingly; so does this. */}
-      <footer className="bg-nua-dark">
-        <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-9 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-          <div className="flex items-center gap-2.5">
-            <BrandMark size={22} />
-            <span className="font-mono text-[11px] text-nua-darkBody">
-              {BRAND.legalName} · {BRAND.supportEmail}
-            </span>
+            <div className="lg:col-span-3">
+              <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-nua-burgundy">
+                The modules
+              </div>
+              <h2 className="mt-1.5 font-display text-2xl font-bold tracking-tight text-nua-ink sm:text-3xl">
+                Nine of them, in every plan.
+              </h2>
+              <div className="mt-4 grid gap-2.5 sm:grid-cols-2">
+                {MODULES.map((m) => (
+                  <div
+                    key={m.id}
+                    className="rounded-xl border border-nua-border bg-nua-surface p-3.5"
+                  >
+                    <h3 className="font-display text-[14px] font-bold text-nua-ink">{m.name}</h3>
+                    <p className="mt-0.5 text-[12px] leading-relaxed text-nua-muted">{m.blurb}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
-          <p className="font-mono text-[11px] text-nua-darkBody">
-            Preview build · prices AUD excluding GST
-          </p>
-        </div>
-      </footer>
-    </>
+        </section>
+
+        <section id="pricing" className="scroll-mt-20 border-t border-nua-border py-10 sm:py-14">
+          <div className="mb-5 max-w-2xl">
+            <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-nua-burgundy">
+              Pricing
+            </div>
+            <h2 className="mt-1.5 font-display text-2xl font-bold tracking-tight text-nua-ink sm:text-3xl">
+              Price it for the group you actually run.
+            </h2>
+            <p className="mt-2 text-[14px] leading-relaxed text-nua-ink2">
+              Move the venue count and the right plan highlights itself. Where a plan cannot cover
+              that many locations it says so, rather than quietly showing a cheaper number you
+              could not buy.
+            </p>
+          </div>
+          <PricingCalculator />
+        </section>
+      </div>
+    </main>
   );
 }
