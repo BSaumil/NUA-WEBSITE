@@ -1,0 +1,87 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  The palette lives in tailwind.config.ts and is verified by
+  scripts/check-contrast.mjs. These variables exist only for the few places
+  that need a raw colour outside a utility class — scrollbars, selection, and
+  the gradients below.
+*/
+:root {
+  --nua-ink: #0b0a0d;
+  --nua-surface: #141218;
+  --nua-raised: #1c1920;
+  --nua-border: #2b2733;
+  --nua-text: #f7f4ef;
+  --nua-purple: #a78bfa;
+  --nua-orange: #f59e2c;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  /* Explicit, so the page never borrows a host background. */
+  background-color: var(--nua-ink);
+  color: var(--nua-text);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background-color: rgba(167, 139, 250, 0.3);
+  color: var(--nua-text);
+}
+
+/*
+  One global focus ring. Keyboard focus has to be visible on every interactive
+  element, and a per-component ring is the thing that gets forgotten — so this
+  is defined once, here, rather than per button.
+*/
+:focus-visible {
+  outline: 2px solid var(--nua-purple);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+/* The skip link's target is programmatically focused, which should not draw a ring. */
+main:focus,
+main:focus-visible {
+  outline: none;
+}
+
+.nua-grid {
+  background-image:
+    linear-gradient(to right, rgba(167, 139, 250, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(167, 139, 250, 0.055) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.nua-glow {
+  background:
+    radial-gradient(60% 50% at 20% 0%, rgba(167, 139, 250, 0.16), transparent 70%),
+    radial-gradient(50% 45% at 85% 10%, rgba(245, 158, 44, 0.12), transparent 70%);
+}
+
+/* Tabular figures wherever numbers change in place, so nothing jitters. */
+.nua-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/*
+  Honour the OS setting. Motion in this app is decorative — the prep timers and
+  the audit trail convey their state in text as well — so removing it loses no
+  information.
+*/
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
