@@ -1,50 +1,67 @@
 import type { Config } from "tailwindcss";
 
 /**
- * Single source of truth for the palette.
+ * The production palette, copied verbatim from frontend/tailwind.config.js.
  *
- * Every value here has been measured against the ground it is used on —
- * `npm run check:contrast` re-reads this file and asserts the pairs, so a
- * future edit that drops a colour below WCAG 2.1 AA fails rather than ships.
- * Two values exist only because that check caught them: `faint` was #7C7489
- * (3.90:1 on `raised`, below the 4.5 floor) and `pinkSolid` was #DB2777
- * (4.19:1 under ivory text).
+ * Nothing here is invented. Every value is already live on nuapos.com.au, and
+ * the three that look like duplicates exist because the production site has
+ * already measured them and found the obvious choice wanting:
  *
- * The hues are NUA's brand marks — orange, purple, pink, ink — lightened for a
- * dark ground. The brand mark's own fills are never recoloured; see
- * components/BrandMark.tsx.
+ *   - `mutedSoft` (#8D847D) is 3.45:1 on ivory. It is DECORATIVE ONLY and must
+ *     never carry running text; `muted` is the same hue darkened to clear AA.
+ *   - `borderControl` (#9A928B) exists because a border that is the only thing
+ *     marking a control is a UI component needing 3:1, which `borderStrong`
+ *     (1.51:1) does not meet.
+ *   - `darkAccent` (#E26383) is the approved #A94A62 lightened, because the
+ *     original is 2.81:1 on the dark ground.
+ *
+ * The icon tints — orange, purple, pink, coral — are the brand mark's own
+ * colours. Production's rule is that they are "ICON tints only, used at low
+ * opacity behind line icons… no longer surface or accent colours anywhere in
+ * the shell". Burgundy is the accent. That rule is honoured here.
  */
 const palette = {
-  // Grounds, darkest to lightest.
-  ink: "#0B0A0D",
-  surface: "#141218",
-  raised: "#1C1920",
+  // Grounds
+  bg: "#FAF8F3",
+  bgAlt: "#F8F4ED",
+  surface: "#FFFDF9",
+  white: "#FFFFFF",
 
-  // Hairlines. Decorative separators, never the sole carrier of meaning.
-  border: "#2B2733",
-  borderStrong: "#3C3746",
+  // Brand
+  burgundy: "#750D28",
+  burgundyDark: "#5F1A23",
+  burgundyBright: "#8A1433",
+  burgundyWash: "#F5ECEA",
 
-  // Text.
-  text: "#F7F4EF",
-  muted: "#A9A2B0",
-  faint: "#938BA1",
+  // Type
+  ink: "#29241E",
+  ink2: "#655D53",
+  muted: "#756D67",
+  mutedSoft: "#8D847D",
 
-  // Accents, for text and iconography on the grounds above.
-  orange: "#F59E2C",
-  purple: "#A78BFA",
-  pink: "#F472B6",
-  success: "#34D399",
-  warn: "#FBBF24",
-  danger: "#FB7185",
+  // Lines
+  border: "#E8DED4",
+  borderStrong: "#D9CFC5",
+  borderControl: "#9A928B",
 
-  // Solid button grounds, paired with ivory text.
-  purpleSolid: "#7C3AED",
-  pinkSolid: "#BE185D",
-  dangerSolid: "#BE123C",
+  // Dark sections, used sparingly
+  dark: "#29241E",
+  darkText: "#FAF8F3",
+  darkBody: "#D9D1C8",
+  darkAccent: "#E26383",
 
-  // Dark inks for text sitting on a bright accent.
-  onOrange: "#1A1206",
-  onSuccess: "#04160F",
+  // The only two semantic colours the live site uses. Not from the Tailwind
+  // config — they are hardcoded in production's ContactForm and validation
+  // copy, which is where these exact values come from. Reproduced rather than
+  // invented so this app cannot drift from the site it previews.
+  error: "#B01B1B",
+  success: "#046C4E",
+
+  // Icon tints from the brand mark. Low-opacity, behind line icons only.
+  orange: "#f58c14",
+  purple: "#8b5cf6",
+  pink: "#ec4899",
+  coral: "#f97362",
 } as const;
 
 const config: Config = {
@@ -62,15 +79,9 @@ const config: Config = {
           from: { opacity: "0", transform: "translateY(6px)" },
           to: { opacity: "1", transform: "translateY(0)" },
         },
-        "pulse-ring": {
-          "0%": { boxShadow: "0 0 0 0 rgba(167,139,250,0.45)" },
-          "70%": { boxShadow: "0 0 0 8px rgba(167,139,250,0)" },
-          "100%": { boxShadow: "0 0 0 0 rgba(167,139,250,0)" },
-        },
       },
       animation: {
         "fade-up": "fade-up 220ms ease-out both",
-        "pulse-ring": "pulse-ring 1.6s ease-out infinite",
       },
     },
   },

@@ -109,11 +109,11 @@ export function KdsQueue() {
       <div className="grid gap-4 lg:grid-cols-2">
         <div>
           <div className="mb-2 flex items-center justify-between">
-            <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-wider text-nua-faint">
+            <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-wider text-nua-muted">
               <Flame className="h-3 w-3" aria-hidden="true" />
               Needs a decision
             </div>
-            <span className="nua-nums font-mono text-[10px] text-nua-faint">{open.length}</span>
+            <span className="nua-nums font-mono text-[10px] text-nua-muted">{open.length}</span>
           </div>
 
           <div className="space-y-2">
@@ -126,21 +126,36 @@ export function KdsQueue() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.98 }}
                   transition={{ duration: 0.18 }}
-                  className="rounded-xl border border-nua-border bg-nua-raised p-3.5"
+                  className="rounded-xl border border-nua-border bg-nua-surface p-3.5"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
+                      {/*
+                        The brand hues appear here the only way production
+                        allows: a low-opacity tint behind a line icon, never as
+                        text or a surface. It is what separates a kitchen
+                        ticket from an agent alert at a glance — and the label
+                        beside it says which, so the distinction never rests on
+                        colour alone.
+                      */}
                       <div className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider">
-                        {card.kind === "ticket" ? (
-                          <ChefHat className="h-3 w-3 text-nua-orange" aria-hidden="true" />
-                        ) : (
-                          <Sparkles className="h-3 w-3 text-nua-purple" aria-hidden="true" />
-                        )}
-                        <span className={card.kind === "ticket" ? "text-nua-orange" : "text-nua-purple"}>
+                        <span
+                          className={[
+                            "inline-flex h-4 w-4 items-center justify-center rounded",
+                            card.kind === "ticket" ? "nua-tint-orange" : "nua-tint-purple",
+                          ].join(" ")}
+                        >
+                          {card.kind === "ticket" ? (
+                            <ChefHat className="h-2.5 w-2.5 text-nua-ink" aria-hidden="true" />
+                          ) : (
+                            <Sparkles className="h-2.5 w-2.5 text-nua-ink" aria-hidden="true" />
+                          )}
+                        </span>
+                        <span className="text-nua-muted">
                           {MODULE_NAME.get(card.module) ?? "NUA"}
                         </span>
                       </div>
-                      <h4 className="mt-1 text-[13px] font-semibold leading-snug text-nua-text">
+                      <h4 className="mt-1 text-[13px] font-semibold leading-snug text-nua-ink">
                         {card.title}
                       </h4>
                     </div>
@@ -148,19 +163,19 @@ export function KdsQueue() {
                     {typeof card.prepSeconds === "number" ? (
                       <PrepTimer seconds={remaining[card.id] ?? card.prepSeconds} />
                     ) : card.valueCents ? (
-                      <span className="nua-nums flex-shrink-0 font-mono text-[11px] text-nua-muted">
+                      <span className="nua-nums flex-shrink-0 font-mono text-[11px] text-nua-ink2">
                         {formatAud(card.valueCents)}
                       </span>
                     ) : null}
                   </div>
 
-                  <p className="mt-1.5 text-[12px] leading-relaxed text-nua-muted">{card.detail}</p>
+                  <p className="mt-1.5 text-[12px] leading-relaxed text-nua-ink2">{card.detail}</p>
 
                   <div className="mt-2.5 flex flex-wrap gap-1.5">
                     <button
                       type="button"
                       onClick={() => act(card, "approved")}
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-nua-purpleSolid px-2.5 py-1.5 text-[12px] font-semibold text-nua-text transition-opacity hover:opacity-90"
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-nua-burgundy px-2.5 py-1.5 text-[12px] font-semibold text-white transition-opacity hover:opacity-90"
                     >
                       <Check className="h-3 w-3" aria-hidden="true" />
                       {card.kind === "ticket" ? "Mark away" : "Approve"}
@@ -168,7 +183,7 @@ export function KdsQueue() {
                     <button
                       type="button"
                       onClick={() => setInspecting(card)}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-nua-border px-2.5 py-1.5 text-[12px] text-nua-muted transition-colors hover:border-nua-borderStrong hover:text-nua-text"
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-nua-border px-2.5 py-1.5 text-[12px] text-nua-ink2 transition-colors hover:border-nua-borderStrong hover:text-nua-ink"
                     >
                       <Eye className="h-3 w-3" aria-hidden="true" />
                       Inspect
@@ -176,7 +191,7 @@ export function KdsQueue() {
                     <button
                       type="button"
                       onClick={() => act(card, "dismissed")}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-nua-border px-2.5 py-1.5 text-[12px] text-nua-muted transition-colors hover:border-nua-danger/50 hover:text-nua-danger"
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-nua-border px-2.5 py-1.5 text-[12px] text-nua-ink2 transition-colors hover:border-nua-error/50 hover:text-nua-error"
                     >
                       <X className="h-3 w-3" aria-hidden="true" />
                       Dismiss
@@ -187,7 +202,7 @@ export function KdsQueue() {
             </AnimatePresence>
 
             {open.length === 0 ? (
-              <p className="rounded-xl border border-dashed border-nua-border p-4 text-[12px] text-nua-faint">
+              <p className="rounded-xl border border-dashed border-nua-border p-4 text-[12px] text-nua-muted">
                 {mode.commitsWithoutHuman
                   ? "Nothing waiting. In Autonomous mode the agent has already actioned these, with an undo window on each."
                   : "Queue clear. Switch vertical or autonomy mode to see a different set of decisions."}
@@ -198,10 +213,10 @@ export function KdsQueue() {
 
         <div>
           <div className="mb-2 flex items-center justify-between">
-            <div className="font-mono text-[10px] uppercase tracking-wider text-nua-faint">
+            <div className="font-mono text-[10px] uppercase tracking-wider text-nua-muted">
               {mode.commitsWithoutHuman ? "Done by the agent" : "Settled"}
             </div>
-            <span className="nua-nums font-mono text-[10px] text-nua-faint">{settled.length}</span>
+            <span className="nua-nums font-mono text-[10px] text-nua-muted">{settled.length}</span>
           </div>
 
           <div className="space-y-2">
@@ -216,18 +231,18 @@ export function KdsQueue() {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0 }}
                     transition={{ duration: 0.18 }}
-                    className="flex items-start justify-between gap-3 rounded-xl border border-nua-border bg-nua-surface/60 p-3"
+                    className="flex items-start justify-between gap-3 rounded-xl border border-nua-border bg-nua-bgAlt p-3"
                   >
                     <div className="min-w-0">
                       <div className="flex items-center gap-1.5">
                         <StateBadge state={s} undoSeconds={mode.undoWindowSeconds} />
                       </div>
-                      <div className="mt-1 truncate text-[12px] text-nua-muted">{card.title}</div>
+                      <div className="mt-1 truncate text-[12px] text-nua-ink2">{card.title}</div>
                     </div>
                     <button
                       type="button"
                       onClick={() => act(card, "open")}
-                      className="inline-flex flex-shrink-0 items-center gap-1 rounded-lg border border-nua-border px-2 py-1 font-mono text-[10px] uppercase tracking-wider text-nua-faint transition-colors hover:text-nua-text"
+                      className="inline-flex flex-shrink-0 items-center gap-1 rounded-lg border border-nua-border px-2 py-1 font-mono text-[10px] uppercase tracking-wider text-nua-muted transition-colors hover:text-nua-ink"
                     >
                       <RotateCcw className="h-2.5 w-2.5" aria-hidden="true" />
                       Undo
@@ -238,7 +253,7 @@ export function KdsQueue() {
             </AnimatePresence>
 
             {settled.length === 0 ? (
-              <p className="rounded-xl border border-dashed border-nua-border p-4 text-[12px] text-nua-faint">
+              <p className="rounded-xl border border-dashed border-nua-border p-4 text-[12px] text-nua-muted">
                 Approve, dismiss or mark a card away and it moves here — with a line on the audit
                 trail either way.
               </p>
@@ -262,32 +277,32 @@ export function KdsQueue() {
         {inspecting ? (
           <div className="space-y-4 text-[13px] leading-relaxed">
             <section>
-              <h3 className="font-mono text-[10px] uppercase tracking-wider text-nua-faint">
+              <h3 className="font-mono text-[10px] uppercase tracking-wider text-nua-muted">
                 What it saw
               </h3>
-              <p className="mt-1.5 text-nua-muted">{inspecting.detail}</p>
+              <p className="mt-1.5 text-nua-ink2">{inspecting.detail}</p>
             </section>
             <section>
-              <h3 className="font-mono text-[10px] uppercase tracking-wider text-nua-faint">
+              <h3 className="font-mono text-[10px] uppercase tracking-wider text-nua-muted">
                 What approving does
               </h3>
-              <p className="mt-1.5 text-nua-text">{inspecting.effect}</p>
+              <p className="mt-1.5 text-nua-ink">{inspecting.effect}</p>
             </section>
             {inspecting.valueCents ? (
               <section>
-                <h3 className="font-mono text-[10px] uppercase tracking-wider text-nua-faint">
+                <h3 className="font-mono text-[10px] uppercase tracking-wider text-nua-muted">
                   Value at stake
                 </h3>
-                <p className="nua-nums mt-1.5 font-display text-xl font-bold text-nua-text">
+                <p className="nua-nums mt-1.5 font-display text-xl font-bold text-nua-ink">
                   {formatAud(inspecting.valueCents)}
                 </p>
               </section>
             ) : null}
             <section>
-              <h3 className="font-mono text-[10px] uppercase tracking-wider text-nua-faint">
+              <h3 className="font-mono text-[10px] uppercase tracking-wider text-nua-muted">
                 In {mode.name} mode
               </h3>
-              <p className="mt-1.5 text-nua-muted">
+              <p className="mt-1.5 text-nua-ink2">
                 {mode.commitsWithoutHuman
                   ? `The agent commits this itself and logs its reasoning, reversible for ${mode.undoWindowSeconds} seconds.`
                   : mode.agentShare > 0
@@ -302,7 +317,7 @@ export function KdsQueue() {
                   act(inspecting, "approved");
                   setInspecting(null);
                 }}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-nua-purpleSolid px-3 py-2 text-[13px] font-semibold text-nua-text transition-opacity hover:opacity-90"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-nua-burgundy px-3 py-2 text-[13px] font-semibold text-white transition-opacity hover:opacity-90"
               >
                 <Check className="h-3.5 w-3.5" aria-hidden="true" />
                 Approve
@@ -313,7 +328,7 @@ export function KdsQueue() {
                   act(inspecting, "dismissed");
                   setInspecting(null);
                 }}
-                className="rounded-lg border border-nua-border px-3 py-2 text-[13px] text-nua-muted transition-colors hover:text-nua-text"
+                className="rounded-lg border border-nua-border px-3 py-2 text-[13px] text-nua-ink2 transition-colors hover:text-nua-ink"
               >
                 Dismiss
               </button>
@@ -333,10 +348,10 @@ function PrepTimer({ seconds }: { seconds: number }) {
       className={[
         "nua-nums inline-flex flex-shrink-0 items-center gap-1 rounded-md border px-1.5 py-0.5 font-mono text-[11px]",
         overdue
-          ? "border-nua-danger/50 text-nua-danger"
+          ? "border-nua-error/50 text-nua-error"
           : urgent
-            ? "border-nua-warn/50 text-nua-warn"
-            : "border-nua-border text-nua-muted",
+            ? "border-nua-burgundy/40 text-nua-burgundy"
+            : "border-nua-border text-nua-ink2",
       ].join(" ")}
     >
       <Timer className="h-2.5 w-2.5" aria-hidden="true" />
@@ -362,14 +377,14 @@ function StateBadge({
   }
   if (state === "dismissed") {
     return (
-      <span className="rounded border border-nua-border px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-wider text-nua-faint">
+      <span className="rounded border border-nua-border px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-wider text-nua-muted">
         Dismissed
       </span>
     );
   }
   if (state === "auto") {
     return (
-      <span className="rounded border border-nua-purple/40 px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-wider text-nua-purple">
+      <span className="rounded border border-nua-burgundy/50 px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-wider text-nua-burgundy">
         Agent acted{undoSeconds ? ` · undo ${undoSeconds}s` : ""}
       </span>
     );

@@ -14,7 +14,7 @@ const FILLS = {
   ink: "#1c1917",
 } as const;
 
-export function BrandMark({ size = 32, plated = true }: { size?: number; plated?: boolean }) {
+export function BrandMark({ size = 32 }: { size?: number }) {
   const mark = (
     <svg
       width={size}
@@ -39,14 +39,5 @@ export function BrandMark({ size = 32, plated = true }: { size?: number; plated?
     </svg>
   );
 
-  if (!plated) return mark;
-
-  return (
-    <span
-      className="inline-flex items-center justify-center rounded-xl bg-nua-text/90 p-1"
-      style={{ width: size + 8, height: size + 8 }}
-    >
-      {mark}
-    </span>
-  );
+  return mark;
 }

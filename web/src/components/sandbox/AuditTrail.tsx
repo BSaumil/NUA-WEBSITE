@@ -7,10 +7,10 @@ import { formatAud } from "@/lib/money";
 import type { AuditActor } from "@/lib/types";
 
 const ACTOR_STYLE: Record<AuditActor, string> = {
-  voice: "text-nua-orange",
-  agent: "text-nua-purple",
-  staff: "text-nua-text",
-  system: "text-nua-faint",
+  voice: "text-nua-burgundy",
+  agent: "text-nua-burgundy",
+  staff: "text-nua-ink",
+  system: "text-nua-muted",
 };
 
 /** Local time, seconds included — an audit line without one is not an audit line. */
@@ -25,9 +25,9 @@ export function AuditTrail() {
   const { audit, clearAudit } = useSandbox();
 
   return (
-    <div className="flex h-full min-h-0 flex-col rounded-xl border border-nua-border bg-nua-raised">
+    <div className="flex h-full min-h-0 flex-col rounded-xl border border-nua-border bg-nua-surface">
       <div className="flex items-center justify-between gap-3 border-b border-nua-border px-3.5 py-2.5">
-        <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-wider text-nua-faint">
+        <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-wider text-nua-muted">
           <Clock className="h-3 w-3" aria-hidden="true" />
           Audit trail
         </div>
@@ -35,7 +35,7 @@ export function AuditTrail() {
           <button
             type="button"
             onClick={clearAudit}
-            className="rounded-md px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-nua-faint transition-colors hover:text-nua-text"
+            className="rounded-md px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-nua-muted transition-colors hover:text-nua-ink"
           >
             Clear
           </button>
@@ -53,7 +53,7 @@ export function AuditTrail() {
         className="min-h-[7rem] flex-1 space-y-1.5 overflow-y-auto p-3.5 pt-3"
       >
         {audit.length === 0 ? (
-          <li className="flex items-start gap-2 text-[12px] leading-relaxed text-nua-faint">
+          <li className="flex items-start gap-2 text-[12px] leading-relaxed text-nua-muted">
             <ShieldQuestion className="mt-0.5 h-3 w-3 flex-shrink-0" aria-hidden="true" />
             Nothing yet. Ring up an item, run a voice command, or action a card in the queue — every
             change lands here with who made it and why.
@@ -69,16 +69,16 @@ export function AuditTrail() {
               transition={{ duration: 0.16 }}
               className="flex items-baseline gap-2 text-[12px] leading-snug"
             >
-              <span className="nua-nums font-mono text-[10px] text-nua-faint">
+              <span className="nua-nums font-mono text-[10px] text-nua-muted">
                 {time.format(e.at)}
               </span>
               <span className={`font-mono text-[10px] uppercase ${ACTOR_STYLE[e.actor]}`}>
                 {ACTOR_LABEL[e.actor]}
               </span>
-              <span className="flex-1 text-nua-muted">
+              <span className="flex-1 text-nua-ink2">
                 {e.message}
                 {e.pending ? (
-                  <span className="ml-1.5 rounded border border-nua-warn/40 px-1 font-mono text-[9px] uppercase text-nua-warn">
+                  <span className="ml-1.5 rounded border border-nua-burgundy/40 px-1 font-mono text-[9px] uppercase text-nua-burgundy">
                     held
                   </span>
                 ) : null}
@@ -86,7 +86,7 @@ export function AuditTrail() {
               {typeof e.deltaCents === "number" && e.deltaCents !== 0 ? (
                 <span
                   className={`nua-nums font-mono text-[11px] ${
-                    e.deltaCents < 0 ? "text-nua-success" : "text-nua-muted"
+                    e.deltaCents < 0 ? "text-nua-success" : "text-nua-ink2"
                   }`}
                 >
                   {e.deltaCents < 0 ? "−" : "+"}

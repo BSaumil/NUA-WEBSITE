@@ -84,7 +84,7 @@ export function DemoDrawer({
     props: React.InputHTMLAttributes<HTMLInputElement> = {}
   ) => (
     <div>
-      <label htmlFor={id} className="font-mono text-[10px] uppercase tracking-wider text-nua-faint">
+      <label htmlFor={id} className="font-mono text-[10px] uppercase tracking-wider text-nua-muted">
         {label}
       </label>
       <input
@@ -93,14 +93,22 @@ export function DemoDrawer({
         onChange={(e) => onChange(e.target.value)}
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? `${id}-error` : undefined}
+        /*
+          The border token and the ground it needs stay in one string.
+          borderControl only clears 3:1 on `surface`, so splitting them across
+          a ternary would let a later edit move the field onto `bg` and break
+          the contrast silently.
+        */
         className={[
-          "mt-1 w-full rounded-lg border bg-nua-ink px-3 py-2 text-[13px] text-nua-text placeholder:text-nua-faint",
-          error ? "border-nua-danger" : "border-nua-borderStrong",
+          "mt-1 w-full rounded-lg border px-3 py-2 text-[13px] text-nua-ink placeholder:text-nua-muted",
+          error
+            ? "border-nua-error bg-nua-surface"
+            : "border-nua-borderControl bg-nua-surface",
         ].join(" ")}
         {...props}
       />
       {error ? (
-        <p id={`${id}-error`} className="mt-1 text-[12px] text-nua-danger">
+        <p id={`${id}-error`} className="mt-1 text-[12px] text-nua-error">
           {error}
         </p>
       ) : null}
@@ -127,7 +135,7 @@ export function DemoDrawer({
         <div>
           <label
             htmlFor="demo-note"
-            className="font-mono text-[10px] uppercase tracking-wider text-nua-faint"
+            className="font-mono text-[10px] uppercase tracking-wider text-nua-muted"
           >
             Anything we should know
           </label>
@@ -137,19 +145,19 @@ export function DemoDrawer({
             onChange={(e) => setNote(e.target.value)}
             rows={4}
             placeholder="What you run today, and what is not working."
-            className="mt-1 w-full rounded-lg border border-nua-borderStrong bg-nua-ink px-3 py-2 text-[13px] text-nua-text placeholder:text-nua-faint"
+            className="mt-1 w-full rounded-lg border border-nua-borderControl bg-nua-surface px-3 py-2 text-[13px] text-nua-ink placeholder:text-nua-muted"
           />
         </div>
 
         <button
           type="submit"
-          className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-nua-purpleSolid px-5 py-2.5 text-[13px] font-semibold text-nua-text transition-opacity hover:opacity-90"
+          className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-nua-burgundy px-5 py-2.5 text-[13px] font-semibold text-white transition-opacity hover:opacity-90"
         >
           <Send className="h-3.5 w-3.5" aria-hidden="true" />
           {isDemo ? "Send demo request" : "Request trial access"}
         </button>
 
-        <p className="text-[11px] leading-relaxed text-nua-faint">
+        <p className="text-[11px] leading-relaxed text-nua-muted">
           This preview has no backend, so submitting opens a prefilled email to{" "}
           {BRAND.supportEmail} rather than posting silently. Nothing is sent until you send it.
         </p>

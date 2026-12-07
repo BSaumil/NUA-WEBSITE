@@ -252,7 +252,7 @@ export function PosSandbox() {
       <div className="lg:col-span-3 space-y-4">
         {/* Unit picker */}
         <div>
-          <div className="mb-2 font-mono text-[10px] uppercase tracking-wider text-nua-faint">
+          <div className="mb-2 font-mono text-[10px] uppercase tracking-wider text-nua-muted">
             {v.orderNounPlural}
           </div>
           <div className="flex flex-wrap gap-1.5">
@@ -271,19 +271,19 @@ export function PosSandbox() {
                   className={[
                     "rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors",
                     active
-                      ? "border-nua-purple/60 bg-nua-purple/15 text-nua-text"
-                      : "border-nua-border bg-nua-surface text-nua-muted hover:border-nua-borderStrong hover:text-nua-text",
+                      ? "border-nua-burgundy/50 bg-nua-burgundyWash text-nua-ink"
+                      : "border-nua-border bg-nua-bgAlt text-nua-ink2 hover:border-nua-borderStrong hover:text-nua-ink",
                   ].join(" ")}
                 >
                   {/^\d+$/.test(u.label) ? `${v.orderNoun} ${u.label}` : u.label}
                   {u.seats ? (
-                    <span className="ml-1.5 inline-flex items-center gap-0.5 text-nua-faint">
+                    <span className="ml-1.5 inline-flex items-center gap-0.5 text-nua-muted">
                       <Users className="h-2.5 w-2.5" aria-hidden="true" />
                       {u.seats}
                     </span>
                   ) : null}
                   {count > 0 ? (
-                    <span className="nua-nums ml-1.5 rounded bg-nua-orange/20 px-1 font-mono text-[10px] text-nua-orange">
+                    <span className="nua-nums ml-1.5 rounded bg-nua-burgundyWash px-1 font-mono text-[10px] text-nua-burgundy">
                       {count}
                     </span>
                   ) : null}
@@ -295,7 +295,7 @@ export function PosSandbox() {
 
         {/* Catalogue */}
         <div>
-          <div className="mb-2 font-mono text-[10px] uppercase tracking-wider text-nua-faint">
+          <div className="mb-2 font-mono text-[10px] uppercase tracking-wider text-nua-muted">
             Tap to ring up
           </div>
           <div className="grid gap-1.5 sm:grid-cols-2" data-testid="catalogue">
@@ -305,20 +305,20 @@ export function PosSandbox() {
                 type="button"
                 data-testid={`catalogue-${item.id}`}
                 onClick={() => addItem(item.id, 1, unitId, "staff")}
-                className="group flex items-center justify-between gap-3 rounded-lg border border-nua-border bg-nua-surface px-3 py-2.5 text-left transition-colors hover:border-nua-purple/50 hover:bg-nua-purple/5"
+                className="group flex items-center justify-between gap-3 rounded-lg border border-nua-border bg-nua-bgAlt px-3 py-2.5 text-left transition-colors hover:border-nua-burgundy/50 hover:bg-nua-burgundyWash"
               >
                 <span className="min-w-0">
-                  <span className="block truncate text-[13px] font-medium text-nua-text">
+                  <span className="block truncate text-[13px] font-medium text-nua-ink">
                     {item.name}
                   </span>
-                  <span className="font-mono text-[10px] uppercase tracking-wider text-nua-faint">
+                  <span className="font-mono text-[10px] uppercase tracking-wider text-nua-muted">
                     {item.group}
                   </span>
                 </span>
-                <span className="nua-nums flex items-center gap-1.5 font-mono text-[12px] text-nua-muted">
+                <span className="nua-nums flex items-center gap-1.5 font-mono text-[12px] text-nua-ink2">
                   {formatAud(item.priceCents)}
                   <Plus
-                    className="h-3 w-3 text-nua-faint transition-colors group-hover:text-nua-purple"
+                    className="h-3 w-3 text-nua-muted transition-colors group-hover:text-nua-burgundy"
                     aria-hidden="true"
                   />
                 </span>
@@ -328,8 +328,8 @@ export function PosSandbox() {
         </div>
 
         {/* Voice POS */}
-        <div className="rounded-xl border border-nua-border bg-nua-raised p-3.5">
-          <div className="mb-2 flex items-center gap-2 font-mono text-[10px] uppercase tracking-wider text-nua-faint">
+        <div className="rounded-xl border border-nua-border bg-nua-surface p-3.5">
+          <div className="mb-2 flex items-center gap-2 font-mono text-[10px] uppercase tracking-wider text-nua-muted">
             <Mic className="h-3 w-3" aria-hidden="true" />
             Voice POS
           </div>
@@ -348,11 +348,11 @@ export function PosSandbox() {
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 placeholder={`Apply 10% discount to ${unit ? (/^\d+$/.test(unit.label) ? `${v.orderNoun} ${unit.label}` : unit.label) : v.orderNoun}`}
-                className="min-w-0 flex-1 rounded-lg border border-nua-borderStrong bg-nua-ink px-3 py-2 text-[13px] text-nua-text placeholder:text-nua-faint"
+                className="min-w-0 flex-1 rounded-lg border border-nua-borderControl bg-nua-surface px-3 py-2 text-[13px] text-nua-ink placeholder:text-nua-muted"
               />
               <button
                 type="submit"
-                className="rounded-lg bg-nua-purpleSolid px-3.5 py-2 text-[13px] font-semibold text-nua-text transition-opacity hover:opacity-90"
+                className="rounded-lg bg-nua-burgundy px-3.5 py-2 text-[13px] font-semibold text-white transition-opacity hover:opacity-90"
               >
                 Run
               </button>
@@ -365,7 +365,7 @@ export function PosSandbox() {
                 key={q}
                 type="button"
                 onClick={() => submitVoice(q)}
-                className="rounded-full border border-nua-border px-2.5 py-1 text-[11px] text-nua-muted transition-colors hover:border-nua-orange/50 hover:text-nua-text"
+                className="rounded-full border border-nua-border px-2.5 py-1 text-[11px] text-nua-ink2 transition-colors hover:border-nua-burgundy/40 hover:text-nua-ink"
               >
                 {q}
               </button>
@@ -380,7 +380,7 @@ export function PosSandbox() {
             {feedback ? (
               <p
                 className={`mt-2 text-[12px] leading-snug ${
-                  feedback.ok ? "text-nua-success" : "text-nua-warn"
+                  feedback.ok ? "text-nua-success" : "text-nua-burgundy"
                 }`}
               >
                 {feedback.text}
@@ -392,15 +392,15 @@ export function PosSandbox() {
 
       {/* Order summary */}
       <div className="lg:col-span-2 space-y-4">
-        <div className="rounded-xl border border-nua-border bg-nua-raised">
-          <div className="flex items-center gap-2 border-b border-nua-border px-3.5 py-2.5 font-mono text-[10px] uppercase tracking-wider text-nua-faint">
+        <div className="rounded-xl border border-nua-border bg-nua-surface">
+          <div className="flex items-center gap-2 border-b border-nua-border px-3.5 py-2.5 font-mono text-[10px] uppercase tracking-wider text-nua-muted">
             <Receipt className="h-3 w-3" aria-hidden="true" />
             {unit ? (/^\d+$/.test(unit.label) ? `${v.orderNoun} ${unit.label}` : unit.label) : v.orderNoun}
           </div>
 
           <div className="p-3.5">
             {order.lines.length === 0 ? (
-              <p className="text-[12px] text-nua-faint">Nothing on this order yet.</p>
+              <p className="text-[12px] text-nua-muted">Nothing on this order yet.</p>
             ) : (
               <ul className="space-y-1.5">
                 {order.lines.map((l) => (
@@ -417,24 +417,24 @@ export function PosSandbox() {
                               .filter((x) => x.qty > 0),
                           }))
                         }
-                        className="rounded border border-nua-border p-0.5 text-nua-faint transition-colors hover:text-nua-text"
+                        className="rounded border border-nua-border p-0.5 text-nua-muted transition-colors hover:text-nua-ink"
                       >
                         <Minus className="h-2.5 w-2.5" aria-hidden="true" />
                       </button>
-                      <span className="nua-nums w-5 text-center font-mono text-[11px] text-nua-muted">
+                      <span className="nua-nums w-5 text-center font-mono text-[11px] text-nua-ink2">
                         {l.qty}
                       </span>
                       <button
                         type="button"
                         aria-label={`Add one ${l.name}`}
                         onClick={() => addItem(l.itemId, 1, unitId, "staff")}
-                        className="rounded border border-nua-border p-0.5 text-nua-faint transition-colors hover:text-nua-text"
+                        className="rounded border border-nua-border p-0.5 text-nua-muted transition-colors hover:text-nua-ink"
                       >
                         <Plus className="h-2.5 w-2.5" aria-hidden="true" />
                       </button>
                     </div>
-                    <span className="min-w-0 flex-1 truncate text-nua-text">{l.name}</span>
-                    <span className="nua-nums font-mono text-[12px] text-nua-muted">
+                    <span className="min-w-0 flex-1 truncate text-nua-ink">{l.name}</span>
+                    <span className="nua-nums font-mono text-[12px] text-nua-ink2">
                       {formatAud(l.unitPriceCents * l.qty)}
                     </span>
                   </li>
@@ -446,7 +446,7 @@ export function PosSandbox() {
             <dl className="mt-3 space-y-1 border-t border-nua-border pt-3 text-[12px]">
               {order.discountPct > 0 ? (
                 <>
-                  <div className="flex justify-between text-nua-faint">
+                  <div className="flex justify-between text-nua-muted">
                     <dt>Gross</dt>
                     <dd className="nua-nums font-mono">{formatAud(totals.grossCents)}</dd>
                   </div>
@@ -456,36 +456,36 @@ export function PosSandbox() {
                   </div>
                 </>
               ) : null}
-              <div className="flex justify-between text-nua-muted">
+              <div className="flex justify-between text-nua-ink2">
                 <dt>Subtotal (ex GST)</dt>
                 <dd className="nua-nums font-mono" data-testid="subtotal">{formatAud(totals.subtotalCents)}</dd>
               </div>
-              <div className="flex justify-between text-nua-muted">
+              <div className="flex justify-between text-nua-ink2">
                 <dt>GST 10%</dt>
                 <dd className="nua-nums font-mono" data-testid="gst">{formatAud(totals.gstCents)}</dd>
               </div>
-              <div className="flex justify-between border-t border-nua-border pt-1.5 font-display text-base font-bold text-nua-text">
+              <div className="flex justify-between border-t border-nua-border pt-1.5 font-display text-base font-bold text-nua-ink">
                 <dt>Total</dt>
                 <dd className="nua-nums" data-testid="total">{formatAud(totals.totalCents)}</dd>
               </div>
             </dl>
 
             {split ? (
-              <div className="mt-3 rounded-lg border border-nua-border bg-nua-surface p-2.5">
-                <div className="font-mono text-[10px] uppercase tracking-wider text-nua-faint">
+              <div className="mt-3 rounded-lg border border-nua-border bg-nua-bgAlt p-2.5">
+                <div className="font-mono text-[10px] uppercase tracking-wider text-nua-muted">
                   Split {split.ways} ways
                 </div>
                 <div className="mt-1 flex flex-wrap gap-1">
                   {split.shares.map((s, i) => (
                     <span
                       key={`${i}-${s}`}
-                      className="nua-nums rounded border border-nua-border px-1.5 py-0.5 font-mono text-[11px] text-nua-text"
+                      className="nua-nums rounded border border-nua-border px-1.5 py-0.5 font-mono text-[11px] text-nua-ink"
                     >
                       {formatAud(s)}
                     </span>
                   ))}
                 </div>
-                <p className="mt-1.5 text-[10px] text-nua-faint">
+                <p className="mt-1.5 text-[10px] text-nua-muted">
                   Shares sum to exactly {formatAud(split.shares.reduce((a, b) => a + b, 0))} — odd
                   cents go to the earliest shares rather than being lost.
                 </p>
@@ -501,7 +501,7 @@ export function PosSandbox() {
                   setPending(null);
                   pushAudit({ actor: "staff", message: `${unitLabel(unitId)} cleared` });
                 }}
-                className="mt-3 inline-flex items-center gap-1.5 rounded-lg border border-nua-border px-2.5 py-1.5 text-[11px] text-nua-muted transition-colors hover:border-nua-danger/50 hover:text-nua-danger"
+                className="mt-3 inline-flex items-center gap-1.5 rounded-lg border border-nua-border px-2.5 py-1.5 text-[11px] text-nua-ink2 transition-colors hover:border-nua-error/50 hover:text-nua-error"
               >
                 <Trash2 className="h-3 w-3" aria-hidden="true" />
                 Clear order
@@ -512,12 +512,12 @@ export function PosSandbox() {
 
         {/* A discount waiting on a human, which only happens outside Autonomous mode. */}
         {pending ? (
-          <div className="rounded-xl border border-nua-warn/40 bg-nua-warn/5 p-3.5">
-            <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-wider text-nua-warn">
+          <div className="rounded-xl border border-nua-burgundy/40 bg-nua-burgundyWash p-3.5">
+            <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-wider text-nua-burgundy">
               <AlertTriangle className="h-3 w-3" aria-hidden="true" />
               Approval required
             </div>
-            <p className="mt-1.5 text-[12px] leading-snug text-nua-muted">
+            <p className="mt-1.5 text-[12px] leading-snug text-nua-ink2">
               {pending.pct}% on {unitLabel(pending.unitId)} is over the {MANAGER_OVERRIDE_PCT}% staff
               ceiling. In {mode.name} mode it waits for a manager.
             </p>
@@ -525,7 +525,7 @@ export function PosSandbox() {
               <button
                 type="button"
                 onClick={approvePending}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-nua-warn px-2.5 py-1.5 text-[12px] font-semibold text-nua-onOrange transition-opacity hover:opacity-90"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-nua-burgundy px-2.5 py-1.5 text-[12px] font-semibold text-white transition-opacity hover:opacity-90"
               >
                 <Check className="h-3 w-3" aria-hidden="true" />
                 Approve
@@ -533,7 +533,7 @@ export function PosSandbox() {
               <button
                 type="button"
                 onClick={discardPending}
-                className="rounded-lg border border-nua-border px-2.5 py-1.5 text-[12px] text-nua-muted transition-colors hover:text-nua-text"
+                className="rounded-lg border border-nua-border px-2.5 py-1.5 text-[12px] text-nua-ink2 transition-colors hover:text-nua-ink"
               >
                 Decline
               </button>

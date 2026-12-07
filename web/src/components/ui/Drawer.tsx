@@ -106,15 +106,15 @@ export function Drawer({
         aria-labelledby={titleId}
         aria-describedby={description ? descId : undefined}
         tabIndex={-1}
-        className="relative flex h-full w-full max-w-md flex-col overflow-y-auto border-l border-nua-border bg-nua-surface shadow-2xl animate-fade-up"
+        className="relative flex h-full w-full max-w-md flex-col overflow-y-auto border-l border-nua-border bg-nua-bgAlt shadow-2xl animate-fade-up"
       >
         <div className="flex items-start justify-between gap-4 border-b border-nua-border p-5">
           <div>
-            <h2 id={titleId} className="font-display text-lg font-bold text-nua-text">
+            <h2 id={titleId} className="font-display text-lg font-bold text-nua-ink">
               {title}
             </h2>
             {description ? (
-              <p id={descId} className="mt-1 text-sm text-nua-muted">
+              <p id={descId} className="mt-1 text-sm text-nua-ink2">
                 {description}
               </p>
             ) : null}
@@ -123,7 +123,7 @@ export function Drawer({
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="rounded-lg border border-nua-border p-1.5 text-nua-muted transition-colors hover:border-nua-borderStrong hover:text-nua-text"
+            className="rounded-lg border border-nua-border p-1.5 text-nua-ink2 transition-colors hover:border-nua-borderStrong hover:text-nua-ink"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>

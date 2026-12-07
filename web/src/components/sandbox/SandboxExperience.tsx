@@ -45,13 +45,13 @@ function Section({
           The numbering is a real sequence — switch context, then work the
           register, then clear the queue, then price it — not decoration.
         */}
-        <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-nua-purple">
+        <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-nua-burgundy">
           {index}
         </div>
-        <h2 className="mt-1.5 font-display text-2xl font-bold tracking-tight text-nua-text sm:text-3xl">
+        <h2 className="mt-1.5 font-display text-2xl font-bold tracking-tight text-nua-ink sm:text-3xl">
           {title}
         </h2>
-        <p className="mt-2 text-[14px] leading-relaxed text-nua-muted">{blurb}</p>
+        <p className="mt-2 text-[14px] leading-relaxed text-nua-ink2">{blurb}</p>
       </div>
       {children}
     </section>
@@ -96,13 +96,13 @@ function Inner() {
 
       <section className="border-t border-nua-border py-10 sm:py-14">
         <div className="mb-5 max-w-2xl">
-          <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-nua-purple">
+          <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-nua-burgundy">
             The modules
           </div>
-          <h2 className="mt-1.5 font-display text-2xl font-bold tracking-tight text-nua-text sm:text-3xl">
+          <h2 className="mt-1.5 font-display text-2xl font-bold tracking-tight text-nua-ink sm:text-3xl">
             Nine modules, one dataset.
           </h2>
-          <p className="mt-2 text-[14px] leading-relaxed text-nua-muted">
+          <p className="mt-2 text-[14px] leading-relaxed text-nua-ink2">
             Every module ships in every plan. The ones lit up are the ones {v.name.toLowerCase()}{" "}
             operators lean on hardest.
           </p>
@@ -116,19 +116,19 @@ function Inner() {
                 className={[
                   "rounded-xl border p-3.5 transition-colors",
                   lit
-                    ? "border-nua-purple/40 bg-nua-purple/[0.06]"
-                    : "border-nua-border bg-nua-surface/40",
+                    ? "border-nua-burgundy/50 bg-nua-burgundyWash"
+                    : "border-nua-border bg-nua-bgAlt",
                 ].join(" ")}
               >
                 <h3
                   className={[
                     "font-display text-[15px] font-bold",
-                    lit ? "text-nua-text" : "text-nua-muted",
+                    lit ? "text-nua-ink" : "text-nua-ink2",
                   ].join(" ")}
                 >
                   {m.name}
                 </h3>
-                <p className="mt-1 text-[12px] leading-relaxed text-nua-faint">{m.blurb}</p>
+                <p className="mt-1 text-[12px] leading-relaxed text-nua-muted">{m.blurb}</p>
               </div>
             );
           })}

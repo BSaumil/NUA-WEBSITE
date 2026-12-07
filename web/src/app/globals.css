@@ -3,66 +3,88 @@
 @tailwind utilities;
 
 /*
-  The palette lives in tailwind.config.ts and is verified by
-  scripts/check-contrast.mjs. These variables exist only for the few places
-  that need a raw colour outside a utility class — scrollbars, selection, and
-  the gradients below.
+  Values here are the production palette, copied from frontend/tailwind.config.js
+  and frontend/src/index.css. Nothing is invented; see tailwind.config.ts.
 */
 :root {
-  --nua-ink: #0b0a0d;
-  --nua-surface: #141218;
-  --nua-raised: #1c1920;
-  --nua-border: #2b2733;
-  --nua-text: #f7f4ef;
-  --nua-purple: #a78bfa;
-  --nua-orange: #f59e2c;
-}
-
-html {
-  color-scheme: dark;
+  --nua-bg: #faf8f3;
+  --nua-surface: #fffdf9;
+  --nua-burgundy: #750d28;
+  --nua-ink: #29241e;
 }
 
 body {
   /* Explicit, so the page never borrows a host background. */
-  background-color: var(--nua-ink);
-  color: var(--nua-text);
+  background-color: var(--nua-bg);
+  color: var(--nua-ink);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 
 ::selection {
-  background-color: rgba(167, 139, 250, 0.3);
-  color: var(--nua-text);
+  background-color: rgba(117, 13, 40, 0.14);
+  color: var(--nua-ink);
 }
 
 /*
-  One global focus ring. Keyboard focus has to be visible on every interactive
-  element, and a per-component ring is the thing that gets forgotten — so this
-  is defined once, here, rather than per button.
+  The production focus ring, matched exactly: 3px burgundy with a 2px offset,
+  defined once globally rather than per component, which is the version that
+  gets forgotten. :focus-visible rather than :focus so a mouse click does not
+  leave a ring behind.
 */
 :focus-visible {
-  outline: 2px solid var(--nua-purple);
+  outline: 3px solid #750d28;
   outline-offset: 2px;
-  border-radius: 3px;
+  border-radius: 2px;
 }
 
-/* The skip link's target is programmatically focused, which should not draw a ring. */
+/* On the dark band the burgundy ring disappears, so it flips to the page ivory. */
+.bg-nua-dark :focus-visible,
+footer :focus-visible {
+  outline-color: #faf8f3;
+}
+
+/* A fill already carrying the accent needs the ring to read against it. */
+.bg-nua-burgundy:focus-visible,
+.bg-nua-burgundyDark:focus-visible {
+  outline-color: #29241e;
+}
+
+/* main takes tabIndex={-1} so the skip link can move focus into it. */
 main:focus,
 main:focus-visible {
   outline: none;
 }
 
-.nua-grid {
-  background-image:
-    linear-gradient(to right, rgba(167, 139, 250, 0.055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(167, 139, 250, 0.055) 1px, transparent 1px);
-  background-size: 48px 48px;
+/*
+  Icon tints from the brand mark, used the way production uses them: a low
+  opacity wash sitting behind a line icon, never as a surface or an accent in
+  the shell. Burgundy is the accent.
+*/
+.nua-tint-orange {
+  background-color: rgba(245, 140, 20, 0.12);
+}
+.nua-tint-purple {
+  background-color: rgba(139, 92, 246, 0.12);
+}
+.nua-tint-pink {
+  background-color: rgba(236, 72, 153, 0.12);
+}
+.nua-tint-coral {
+  background-color: rgba(249, 115, 98, 0.12);
 }
 
-.nua-glow {
+.nua-hero-wash {
   background:
-    radial-gradient(60% 50% at 20% 0%, rgba(167, 139, 250, 0.16), transparent 70%),
-    radial-gradient(50% 45% at 85% 10%, rgba(245, 158, 44, 0.12), transparent 70%);
+    radial-gradient(60% 50% at 15% 0%, rgba(117, 13, 40, 0.07), transparent 70%),
+    radial-gradient(45% 40% at 90% 5%, rgba(117, 13, 40, 0.045), transparent 70%);
+}
+
+.nua-rule-grid {
+  background-image:
+    linear-gradient(to right, rgba(41, 36, 30, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(41, 36, 30, 0.035) 1px, transparent 1px);
+  background-size: 44px 44px;
 }
 
 /* Tabular figures wherever numbers change in place, so nothing jitters. */
@@ -71,9 +93,8 @@ main:focus-visible {
 }
 
 /*
-  Honour the OS setting. Motion in this app is decorative — the prep timers and
-  the audit trail convey their state in text as well — so removing it loses no
-  information.
+  Motion here is decorative — prep timers and the audit trail carry their
+  state in text too — so removing it loses no information.
 */
 @media (prefers-reduced-motion: reduce) {
   *,

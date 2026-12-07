@@ -43,13 +43,13 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0b0a0d",
+  themeColor: "#FAF8F3",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en-AU" className={`${display.variable} ${body.variable} ${mono.variable}`}>
-      <body className="bg-nua-ink font-body text-nua-text antialiased">{children}</body>
+      <body className="bg-nua-bg font-body text-nua-ink antialiased">{children}</body>
     </html>
   );
 }

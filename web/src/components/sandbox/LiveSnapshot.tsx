@@ -33,9 +33,9 @@ export function LiveSnapshot() {
           {metrics.map((m) => (
             <div
               key={m.id}
-              className="rounded-xl border border-nua-border bg-nua-raised p-3.5"
+              className="rounded-xl border border-nua-border bg-nua-surface p-3.5"
             >
-              <div className="font-mono text-[10px] uppercase tracking-wider text-nua-faint">
+              <div className="font-mono text-[10px] uppercase tracking-wider text-nua-muted">
                 {m.label}
               </div>
               {/*
@@ -47,16 +47,16 @@ export function LiveSnapshot() {
                 initial={{ opacity: 0, y: 4 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.18 }}
-                className="nua-nums mt-1.5 font-display text-2xl font-bold text-nua-text"
+                className="nua-nums mt-1.5 font-display text-2xl font-bold text-nua-ink"
               >
                 {m.value}
               </motion.div>
-              <div className="mt-0.5 text-[11px] leading-snug text-nua-faint">{m.note}</div>
+              <div className="mt-0.5 text-[11px] leading-snug text-nua-muted">{m.note}</div>
             </div>
           ))}
         </div>
 
-        <p className="mt-3 flex items-start gap-2 text-[11px] leading-relaxed text-nua-faint">
+        <p className="mt-3 flex items-start gap-2 text-[11px] leading-relaxed text-nua-muted">
           <FlaskConical className="mt-0.5 h-3 w-3 flex-shrink-0" aria-hidden="true" />
           <span>
             Simulated venue. These figures illustrate how the modes differ — they are not
@@ -66,16 +66,16 @@ export function LiveSnapshot() {
       </div>
 
       <div className="lg:col-span-2">
-        <div className="h-full rounded-xl border border-nua-border bg-nua-raised p-4">
-          <div className="font-mono text-[10px] uppercase tracking-wider text-nua-faint">
+        <div className="h-full rounded-xl border border-nua-border bg-nua-surface p-4">
+          <div className="font-mono text-[10px] uppercase tracking-wider text-nua-muted">
             {v.name} · {mode.name}
           </div>
-          <p className="mt-2 text-[13px] leading-relaxed text-nua-muted">{mode.description}</p>
+          <p className="mt-2 text-[13px] leading-relaxed text-nua-ink2">{mode.description}</p>
           <ol className="mt-3 space-y-2">
             {steps.map((step, i) => (
-              <li key={step} className="flex gap-2.5 text-[13px] leading-snug text-nua-text">
+              <li key={step} className="flex gap-2.5 text-[13px] leading-snug text-nua-ink">
                 <span
-                  className="mt-0.5 flex h-4 w-4 flex-shrink-0 items-center justify-center rounded-full bg-nua-purple/20 font-mono text-[9px] text-nua-purple"
+                  className="mt-0.5 flex h-4 w-4 flex-shrink-0 items-center justify-center rounded-full bg-nua-burgundyWash font-mono text-[9px] text-nua-burgundy"
                   aria-hidden="true"
                 >
                   {i + 1}

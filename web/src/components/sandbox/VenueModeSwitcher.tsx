@@ -32,7 +32,7 @@ function Segmented<T extends string>({
   const name = useId();
   return (
     <fieldset className="min-w-0">
-      <legend className="mb-2 flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-nua-faint">
+      <legend className="mb-2 flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-nua-muted">
         {icon}
         {legend}
       </legend>
@@ -48,10 +48,10 @@ function Segmented<T extends string>({
                 // land on a 1px box and be invisible. Hoisting the ring onto
                 // the label is what keeps the control keyboard-navigable in
                 // practice rather than only in theory.
-                "has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-nua-purple",
+                "has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-nua-burgundy",
                 checked
-                  ? "border-nua-purple/60 bg-nua-purple/10"
-                  : "border-nua-border bg-nua-surface hover:border-nua-borderStrong",
+                  ? "border-nua-burgundy/50 bg-nua-burgundyWash"
+                  : "border-nua-border bg-nua-bgAlt hover:border-nua-borderStrong",
               ].join(" ")}
             >
               <input
@@ -65,12 +65,12 @@ function Segmented<T extends string>({
               <span
                 className={[
                   "block text-sm font-semibold",
-                  checked ? "text-nua-text" : "text-nua-muted group-hover:text-nua-text",
+                  checked ? "text-nua-ink" : "text-nua-ink2 group-hover:text-nua-ink",
                 ].join(" ")}
               >
                 {opt.name}
               </span>
-              <span className="mt-0.5 block text-[11px] leading-snug text-nua-faint">{opt.hint}</span>
+              <span className="mt-0.5 block text-[11px] leading-snug text-nua-muted">{opt.hint}</span>
             </label>
           );
         })}
@@ -95,7 +95,7 @@ export function VenueModeSwitcher() {
   }));
 
   return (
-    <div className="grid gap-5 rounded-2xl border border-nua-border bg-nua-surface/60 p-4 sm:p-5 lg:grid-cols-2">
+    <div className="grid gap-5 rounded-2xl border border-nua-border bg-nua-bgAlt p-4 sm:p-5 lg:grid-cols-2">
       <Segmented
         legend="Venue type"
         icon={<Building2 className="h-3 w-3" aria-hidden="true" />}
